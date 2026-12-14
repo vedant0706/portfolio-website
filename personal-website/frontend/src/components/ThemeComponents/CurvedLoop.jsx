@@ -4,7 +4,6 @@ const CurvedLoop = ({
   marqueeText = "",
   speed = 2,
   className,
-  curveAmount = 0,
   direction = "left",
   interactive = true,
 }) => {

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { GoArrowRight } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
@@ -62,9 +63,12 @@ const Home = () => {
             transitionDuration={800}
             playOnce={false}
           >
-            <button onClick={() => window.location.href = '/contact'} className="flex items-center justify-center gap-1.5 sm:gap-2 md:gap-3 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base lg:text-lg text-white cursor-pointer rounded-md">
+            <Link
+              to="/contact"
+              className="flex items-center justify-center gap-1.5 sm:gap-2 md:gap-3 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base lg:text-lg text-white cursor-pointer rounded-md"
+            >
               Let's Connect <GoArrowRight />
-            </button>
+            </Link>
           </GlareHover>
 
           <p

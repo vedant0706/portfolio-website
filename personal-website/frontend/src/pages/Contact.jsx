@@ -42,12 +42,27 @@ export default function Contact() {
     navigate(-1);
   };
 
+  const validateField = (name, value) => {
+    if (name === "name") {
+      if (!value.trim()) return "Name is required";
+      if (value.trim().length < 2) return "Name must be at least 2 characters";
+    }
+    if (name === "email") {
+      if (!value.trim()) return "Email is required";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Please enter a valid email";
+    }
+    if (name === "message") {
+      if (!value.trim()) return "Message is required";
+      if (value.trim().length < 10) return "Message must be at least 10 characters";
+    }
+    return "";
+  };
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
   const validateForm = () => {
@@ -145,7 +160,7 @@ export default function Contact() {
       </section>
 
       {/* Contact Section */}
-      <div className="w-screen font-snas flex items-center justify-center pt-10">
+      <div className="w-screen font-sans flex items-center justify-center pt-10">
         <div
           className="dark:bg-gradient-to-br dark:from-gray-900 dark:to-black dark:rounded-2xl dark:border dark:border-gray-800 
         bg-gradient-to-br from-white/20 to-white/40 rounded-2xl border border-gray-900
@@ -244,32 +259,7 @@ export default function Contact() {
                   name="name"
                   placeholder="Your name"
                   value={formData.name}
-                  onChange={(e) => {
-                    const { name, value } = e.target;
-
-                    setFormData((prev) => ({
-                      ...prev,
-                      [name]: value,
-                    }));
-
-                    setTouched((prev) => ({
-                      ...prev,
-                      [name]: true,
-                    }));
-
-                    // Validate and clear error if valid
-                    let error = "";
-                    if (!value.trim()) {
-                      error = "Name is required";
-                    } else if (value.trim().length < 2) {
-                      error = "Name must be at least 2 characters";
-                    }
-
-                    setErrors((prev) => ({
-                      ...prev,
-                      [name]: error,
-                    }));
-                  }}
+                  onChange={handleInputChange}
                   className={`w-full dark:bg-gray-800 bg-black border ${
                     touched.name && errors.name
                       ? "border-red-500"
@@ -288,32 +278,7 @@ export default function Contact() {
                   name="email"
                   placeholder="your.email@example.com"
                   value={formData.email}
-                  onChange={(e) => {
-                    const { name, value } = e.target;
-
-                    setFormData((prev) => ({
-                      ...prev,
-                      [name]: value,
-                    }));
-
-                    setTouched((prev) => ({
-                      ...prev,
-                      [name]: true,
-                    }));
-
-                    // Validate and clear error if valid
-                    let error = "";
-                    if (!value.trim()) {
-                      error = "Email is required";
-                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                      error = "Please enter a valid email";
-                    }
-
-                    setErrors((prev) => ({
-                      ...prev,
-                      [name]: error,
-                    }));
-                  }}
+                  onChange={handleInputChange}
                   className={`w-full dark:bg-gray-800 bg-black border ${
                     touched.email && errors.email
                       ? "border-red-500"
@@ -332,32 +297,7 @@ export default function Contact() {
                   placeholder="What would you like to discuss?"
                   rows="4"
                   value={formData.message}
-                  onChange={(e) => {
-                    const { name, value } = e.target;
-
-                    setFormData((prev) => ({
-                      ...prev,
-                      [name]: value,
-                    }));
-
-                    setTouched((prev) => ({
-                      ...prev,
-                      [name]: true,
-                    }));
-
-                    // Validate and clear error if valid
-                    let error = "";
-                    if (!value.trim()) {
-                      error = "Message is required";
-                    } else if (value.trim().length < 10) {
-                      error = "Message must be at least 10 characters";
-                    }
-
-                    setErrors((prev) => ({
-                      ...prev,
-                      [name]: error,
-                    }));
-                  }}
+                  onChange={handleInputChange}
                   className={`w-full dark:bg-gray-800 bg-black border ${
                     touched.message && errors.message
                       ? "border-red-500"
@@ -385,7 +325,6 @@ export default function Contact() {
           )}
         </div>
       </div>
-      {/* <BookCall /> */}
       <div className="pt-20 sm:pt-24 md:pt-28 lg:pt-32">
         <Footer />
       </div>

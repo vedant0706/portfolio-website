@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import selflogo from "../assets/selflogo.png";
@@ -9,14 +9,7 @@ const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Work", href: "/projects" },
-  { label: "Book a Call", isContact: true, href: "/contact" },
-];
-
-const MENU_ITEMS = [
-  { label: "Home", ariaLabel: "Go to home page", link: "/" },
-  { label: "About", ariaLabel: "Learn about us", link: "/about" },
-  { label: "Work", ariaLabel: "View our work", link: "/projects" },
-  { label: "Book a Call", ariaLabel: "Get in touch", link: "/contact" },
+  { label: "Book a Call", href: "/contact" },
 ];
 
 const SOCIAL_ITEMS = [
@@ -111,9 +104,6 @@ const MobileMenu = ({ isOpen, onClose, activeLink, onItemClick }) => {
 
   return (
     <div className="fixed inset-0 z-30 md:hidden" onClick={onClose}>
-      {/* Overlay */}
-      <div className="transparent" />
-
       {/* Menu Panel */}
       <div
         className="absolute top-12 xs:top-14 sm:top-16 right-0 w-56 xs:w-64 sm:w-72 bg-gradient-to-b from-black/90 to-black/80 backdrop-blur-xl border-1 border-white/10 rounded-l-2xl shadow-2xl max-h-[calc(100vh-3rem)] xs:max-h-[calc(100vh-3.5rem)] sm:max-h-[calc(100vh-4rem)] overflow-y-auto"
@@ -122,31 +112,18 @@ const MobileMenu = ({ isOpen, onClose, activeLink, onItemClick }) => {
         <div className="p-4 xs:p-5 sm:p-6 flex flex-col gap-3 xs:gap-4">
           {/* Menu Items */}
           <ul className="flex flex-col gap-2 xs:gap-2.5 sm:gap-3">
-            {MENU_ITEMS.map((item, index) => {
-              const isActive = activeLink === item.link;
+            {NAV_ITEMS.map((item, index) => {
+              const isActive = activeLink === item.href;
               const itemClass = `block w-full text-left px-3 xs:px-4 py-2 xs:py-2.5 sm:py-3 rounded-lg text-white text-sm xs:text-base font-medium transition-all duration-300 ${
                 isActive
                   ? "bg-gradient-to-r from-purple-500 to-cyan-500 shadow-lg shadow-purple-500/50"
                   : "hover:bg-white/10"
               }`;
 
-              return item.label === "Book a Call" ? (
+              return (
                 <li key={index}>
                   <Link
-                    to="/contact"
-                    onClick={() => {
-                      onItemClick(item);
-                      onClose();
-                    }}
-                    className={itemClass}
-                  >
-                  Book a Call
-                  </Link>
-                </li>
-              ) : (
-                <li key={index}>
-                  <Link
-                    to={item.link}
+                    to={item.href}
                     onClick={() => {
                       onItemClick(item);
                       onClose();
@@ -203,9 +180,7 @@ const Navbar = () => {
 
   // Handle navigation item click
   const handleItemClick = (item) => {
-    if (!item.isContact) {
-      setActiveLink(item.href || item.link);
-    }
+    setActiveLink(item.href);
     setMenuOpen(false);
   };
 

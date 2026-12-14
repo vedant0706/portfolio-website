@@ -1,180 +1,18 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { FiGithub, FiInstagram, FiLinkedin } from "react-icons/fi";
-import {
-  SiReact,
-  SiJavascript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiExpress,
-  SiMysql,
-  SiMongodb,
-  SiGit,
-  SiGithub as SiGithubIcon,
-  SiFramer,
-  SiNpm,
-  SiPostman,
-  SiFigma,
-  SiGithub,
-} from "react-icons/si";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LogoLoop from "@/components/ThemeComponents/LogoLoop";
 import BookCall from "@/components/BookCall";
 import GradientText from "@/components/ThemeComponents/GradientText";
-import Background from "@/pages/Background";
+import { getTechLogos } from "@/data/techLogos";
 
 const About = () => {
-  const techLogos = [
-    {
-      node: (
-        <span
-          className="bg-[#F7DF1E] text-black p-2 sm:p-3 md:p-4 rounded"
-          title="JavaScript"
-        >
-          <SiJavascript className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "JavaScript",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#61DAFB] text-black p-2 sm:p-3 md:p-4 rounded"
-          title="React"
-        >
-          <SiReact className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "React",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#06B6D4] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="Tailwind CSS"
-        >
-          <SiTailwindcss className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "Tailwind CSS",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#339933] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="Node Js"
-        >
-          <SiNodedotjs className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "Node.js",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#000000] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="Express Js"
-        >
-          <SiExpress className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "Express.js",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#4479A1] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="MySQL"
-        >
-          <SiMysql className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "MySQL",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#47A248] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="MongoDB"
-        >
-          <SiMongodb className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "MongoDB",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#F05032] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="Git"
-        >
-          <SiGit className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "Git",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#181717] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="GitHub"
-        >
-          <SiGithub className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "GitHub",
-    },
-    {
-      node: (
-        <span
-          className="bg-gradient-to-r from-[#F24E1E] via-[#A259FF] to-[#1ABCFE] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="Figma"
-        >
-          <SiFigma className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "Figma",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#0055FF] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="Framer-Motion"
-        >
-          <SiFramer className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "Framer-Motion",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#CB3837] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="NPM"
-        >
-          <SiNpm className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "NPM",
-    },
-    {
-      node: (
-        <span
-          className="bg-[#FF6C37] text-white p-2 sm:p-3 md:p-4 rounded"
-          title="Postman"
-        >
-          <SiPostman className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
-        </span>
-      ),
-      title: "Postman",
-    },
-  ];
+  const techLogos = getTechLogos("w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7");
 
   return (
     <div className="overflow-hidden">
-      <Background />
       <Navbar />
 
       <section className="pt-8 sm:pt-12 md:pt-12 px-8 sm:px-6 md:px-10 lg:px-20 relative -mx-[calc((100vw-100%)/2)] overflow-hidden overflow-y-hidden">

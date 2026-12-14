@@ -1,4 +1,4 @@
-import React from "react";
+import { Link } from "react-router-dom";
 import { BsArrowRightCircle } from "react-icons/bs";
 import Magnet from "./ThemeComponents/Magnet";
 import Threads from "./ThemeComponents/Threads";
@@ -6,9 +6,6 @@ import selflogo from "../assets/selflogo.png";
 import SplitText from "./ThemeComponents/SplitText";
 
 const BookCall = () => {
-  const handleAnimationComplete = () => {
-  };
-
   return (
     <div className="relative w-screen min-h-[300px] xs:min-h-[350px] sm:min-h-[400px] md:min-h-[450px] lg:min-h-[500px] text-center justify-center pt-20 xs:pt-6 sm:pt-10 pb-12 xs:pb-16 sm:pb-24 md:pb-36 -mx-[calc((100vw-100%)/5)]">
       {/* Background */}
@@ -45,7 +42,6 @@ const BookCall = () => {
               to={{ opacity: 1, y: 0 }}
               threshold={0.1}
               rootMargin="-100px"
-              onLetterAnimationComplete={handleAnimationComplete}
             />
             <span className="ml-1 sm:ml-2 font-bold dark:text-white text-zinc-900">
               <SplitText
@@ -59,7 +55,6 @@ const BookCall = () => {
                 to={{ opacity: 1, y: 0 }}
                 threshold={0.1}
                 rootMargin="-100px"
-                onLetterAnimationComplete={handleAnimationComplete}
               />
             </span>
           </h4>
@@ -77,7 +72,6 @@ const BookCall = () => {
               to={{ opacity: 1, y: 0 }}
               threshold={0.1}
               rootMargin="-100px"
-              onLetterAnimationComplete={handleAnimationComplete}
             />
             <span className="ml-1 sm:ml-2 font-bold dark:text-white text-zinc-900">
               <SplitText
@@ -91,7 +85,6 @@ const BookCall = () => {
                 to={{ opacity: 1, y: 0 }}
                 threshold={0.1}
                 rootMargin="-100px"
-                onLetterAnimationComplete={handleAnimationComplete}
               />
             </span>
           </h4>
@@ -100,15 +93,15 @@ const BookCall = () => {
         {/* Button */}
         <Magnet padding={40} disabled={false} magnetStrength={10}>
           <div className="mt-3 xs:mt-4 sm:mt-6 border dark:border-white/70 border-black/70 bg-black/50 p-2 xs:p-2.5 sm:p-3 md:p-4 rounded-2xl sm:rounded-3xl px-4 xs:px-5 sm:px-6 md:px-8 dark:hover:bg-white hover:bg-black dark:hover:text-black hover:text-white cursor-pointer transition-all duration-300">
-            <button 
-              onClick={() => window.location.href = '/contact'} 
+            <Link
+              to="/contact"
               className="flex items-center justify-center gap-2 sm:gap-3 font-semibold text-xs xs:text-sm sm:text-base md:text-lg lg:text-xl cursor-pointer"
             >
               Get in Touch
               <span className="text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl">
                 <BsArrowRightCircle />
               </span>
-            </button>
+            </Link>
           </div>
         </Magnet>
 

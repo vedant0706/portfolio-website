@@ -9,13 +9,13 @@ export default function Footer() {
         {/* Left Section */}
         <div className="md:w-2/3">
           <div className="mb-3 sm:mb-4 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16">
-            <a href="/">
+            <Link to="/">
               <img
                 src={selflogo}
                 alt="Self Logo"
                 className="w-full h-full object-contain bg-black rounded-full"
               />
-            </a>
+            </Link>
           </div>
           <p className="roboto-para text-xs sm:text-sm md:text-base leading-relaxed">
             I'm Vedant - a MERN Stack developer,
@@ -107,7 +107,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <FaGithub className="hover:texnsition cursor-pointer" />
+            <FaGithub className="hover:text-white transition cursor-pointer" />
           </a>
         </div>
       </div>

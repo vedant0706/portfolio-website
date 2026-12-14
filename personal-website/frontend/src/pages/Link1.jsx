@@ -1,4 +1,3 @@
-import React from "react";
 import selflogo from "../assets/selflogo.png";
 import { GoArrowUpRight } from "react-icons/go";
 import { FiLinkedin, FiGithub, FiInstagram } from "react-icons/fi";
@@ -6,7 +5,7 @@ import { RiTwitterXFill } from "react-icons/ri";
 import Navbar from "../components/Navbar";
 import BookCall from "../components/BookCall";
 import Footer from "../components/Footer";
-import GlareHover2 from "../components/ThemeComponents/GlareHover2";
+import GlareHover from "../components/ThemeComponents/GlareHover";
 import { Link } from "react-router-dom";
 
 const Links = () => {
@@ -42,7 +41,10 @@ const Links = () => {
       {/* Buttons Section */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6 pt-6 sm:pt-8 md:pt-10 px-4">
         {/* Website Button */}
-        <GlareHover2
+        <GlareHover
+          width="170px"
+          background="transparent"
+          borderColor="#888"
           glareColor="#ffffff"
           glareOpacity={0.3}
           glareAngle={-30}
@@ -56,7 +58,7 @@ const Links = () => {
               <GoArrowUpRight className="pt-0.5" />
             </button>
           </Link>
-        </GlareHover2>
+        </GlareHover>
 
         {/* Email Button */}
         <button
